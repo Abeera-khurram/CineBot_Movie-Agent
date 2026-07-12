@@ -1,61 +1,87 @@
 # CineBot — Movie-Only AI Agent
 
-Ek real conversational agent (ChatGPT jaisa) jo sirf movies ke baare
-mein baat karta hai. Jab bhi accurate movie data chahiye hoti hai
-(plot, rating, cast, year), agent khud TMDB API se live internet data
-fetch karta hai — guess nahi karta.
+CineBot is a conversational AI assistant designed exclusively for movie-related discussions. It provides accurate and up-to-date information by retrieving live movie data from the TMDB API instead of relying on guesses.
 
-## Setup (ek dafa)
+## Setup
 
-### 1. TMDB API key lein (free)
-- https://www.themoviedb.org pe account banayein
-- Settings → API → "Request an API Key" → developer option choose karein
-- Apni API Key copy kar lein
+### 1. Get a TMDB API Key (Free)
 
-### 2. Gemini API key lein (100% free, credit card nahi chahiye)
-- https://aistudio.google.com/app/apikey pe jaayein
-- Google account se sign in karein
-- "Create API Key" pe click karein aur copy kar lein
+- Create an account at https://www.themoviedb.org
+- Go to **Settings → API**
+- Select **Request an API Key**
+- Choose the **Developer** option
+- Copy your API key
 
-### 3. Dependencies install karein
+### 2. Get a Gemini API Key (Free)
+
+- Visit https://aistudio.google.com/app/apikey
+- Sign in with your Google account
+- Click **Create API Key**
+- Copy your API key
+
+### 3. Install Dependencies
+
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Environment variables set karein
+### 4. Set Environment Variables
 
-**Windows PowerShell:**
+#### Windows PowerShell
+
 ```powershell
-$env:TMDB_API_KEY="dc0ab6701bb12bde1189a354471364a9"
-$env:GEMINI_API_KEY="AQ.Ab8RN6JzDRIC0K-dEEkuXbL0xbt7E1rrgNQbQun4_TVGKkibeA"
+$env:TMDB_API_KEY="your_tmdb_api_key"
+$env:GEMINI_API_KEY="your_gemini_api_key"
 ```
 
-**Mac/Linux:**
+#### macOS / Linux
+
 ```bash
-export TMDB_API_KEY="apki_tmdb_key_yahan"
-export GEMINI_API_KEY="apki_gemini_key_yahan"
+export TMDB_API_KEY="your_tmdb_api_key"
+export GEMINI_API_KEY="your_gemini_api_key"
 ```
 
-## Chalayein
+## Run the Application
 
 ```bash
 python app.py
 ```
 
-Phir browser mein kholein: **http://localhost:5000**
+Open your browser and visit:
 
-## Kaam kaise karta hai
+```
+http://localhost:5000
+```
 
-1. Aap chat box mein koi bhi movie-related sawal type karte hain
-2. Claude decide karta hai ke real data chahiye ya nahi
-3. Agar chahiye, to `search_movie` tool chalta hai jo TMDB se live
-   data (title, year, plot, rating, genres) fetch karta hai
-4. Claude us data ko conversational, dosti wale andaaz mein jawab
-   mein pesh karta hai
-5. Agar aap movies ke ilawa kisi aur topic pe baat karein, agent
-   politely wapas movies ki taraf le aayega
+## How It Works
 
-## Files
-- `app.py` — Flask backend + agent logic + TMDB integration
-- `templates/index.html` — Chat UI (cinema/marquee theme)
-- `requirements.txt` — Python dependencies
+1. Enter any movie-related question in the chat.
+2. The AI determines whether live movie data is required.
+3. If needed, it retrieves information from the TMDB API, including:
+   - Movie title
+   - Release year
+   - Plot summary
+   - Rating
+   - Genres
+4. The AI generates a natural, conversational response based on the retrieved data.
+5. If the conversation moves away from movies, the assistant politely redirects it back to movie-related topics.
+
+## Project Structure
+
+- `app.py` — Flask backend, AI agent logic, and TMDB API integration.
+- `templates/index.html` — Movie-themed chat interface.
+- `requirements.txt` — Python project dependencies.
+
+## Technologies Used
+
+- Python
+- Flask
+- Google Gemini API
+- TMDB API
+- HTML
+- CSS
+- JavaScript
+
+## Author
+
+**Abeera Khurram**
